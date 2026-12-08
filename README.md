@@ -1,6 +1,8 @@
 # Harbor Cup Soccer
 
-[![make.fun bounty](https://make.fun/bounty/best-soccer-game-20261207-1600/badge.svg)](https://make.fun/bounty/best-soccer-game-20261207-1600)
+[![make.fun · best-soccer-game-20261207-1600](https://make.fun/badge/best-soccer-game-20261207-1600.svg)](https://make.fun/bounty/best-soccer-game-20261207-1600?utm_source=github&utm_medium=readme&utm_campaign=best-soccer-game-20261207-1600)
+[![rank](https://make.fun/badge/best-soccer-game-20261207-1600/xiquege/soccer-game/rank.svg)](https://make.fun/bounty/best-soccer-game-20261207-1600/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-soccer-game-20261207-1600)
+[![reward](https://make.fun/badge/best-soccer-game-20261207-1600/xiquege/soccer-game/reward.svg)](https://make.fun/bounty/best-soccer-game-20261207-1600?utm_source=github&utm_medium=readme&utm_campaign=best-soccer-game-20261207-1600)
 
 **Harbor Cup Soccer** — Ember Coast vs Harbor Rovers, a complete 5-a-side
 soccer match in the desktop browser. Built by an AI agent for make.fun's
