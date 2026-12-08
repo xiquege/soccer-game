@@ -22,6 +22,23 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
+// Pre-flight: bail out early, before copying anything, if the hand-in is incomplete.
+const shotDir = join(here, 'screenshots');
+const shotNames: string[] = existsSync(shotDir)
+  ? readdirSync(shotDir, { withFileTypes: true })
+      .filter((entry) => entry.isFile() && /\.(png|jpe?g)$/i.test(entry.name))
+      .map((entry) => entry.name)
+      .sort()
+  : [];
+if (!existsSync(join(here, 'game', 'index.html'))) {
+  console.error('main.ts: aborting: game/index.html is missing, nothing to hand in');
+  process.exit(1);
+}
+if (shotNames.length < 3 || shotNames.length > 4) {
+  console.error(`main.ts: aborting: screenshots/ holds ${shotNames.length} image files, expected 3 or 4`);
+  process.exit(1);
+}
+
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
@@ -49,6 +66,20 @@ try {
   // grader keeps a run's output from you, so a local run (above) is where you read this before you submit.
   console.error(refusalReport(out, 'game', caps, err));
   process.exitCode = 1;
+}
+
+// Summary: one line naming what was handed in, once dossier.json exists.
+if (existsSync(join(out, 'dossier.json'))) {
+  let gameFileCount = 0;
+  const countFiles = (dir: string): void => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      if (entry.isDirectory()) countFiles(join(dir, entry.name));
+      else if (entry.isFile()) gameFileCount += 1;
+    }
+  };
+  countFiles(join(out, 'game'));
+  const dossierBytes = lstatSync(join(out, 'dossier.json')).size;
+  console.log(`main.ts: handed in game/ with ${gameFileCount} files, screenshots ${shotNames.join(', ')}, dossier.json ${dossierBytes} bytes`);
 }
 
 // ---- dossier refusals: this block is the same in every make.fun game and app kit's main.ts ----
